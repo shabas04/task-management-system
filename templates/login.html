@@ -1,0 +1,214 @@
+{% extends 'user_base.html' %}
+
+{% block content %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+
+<style>
+
+*{
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4e73df,#6f42c1);
+    min-height:100vh;
+}
+
+/* Login Wrapper */
+
+.login-wrapper{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Card */
+
+.login-card{
+    width:100%;
+    border:none;
+    border-radius:25px;
+    overflow:hidden;
+    background:white;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    animation:fadeIn 0.7s ease;
+}
+
+/* Left Side */
+
+.login-image{
+    background:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200')
+               center/cover no-repeat;
+    min-height:500px;
+}
+
+/* Right Side */
+
+.login-form-section{
+    padding:50px;
+}
+
+/* Title */
+
+.login-title{
+    font-size:36px;
+    font-weight:700;
+    color:#4e73df;
+}
+
+.login-subtitle{
+    color:#6c757d;
+    margin-bottom:30px;
+}
+
+/* Form Inputs */
+
+.form-control{
+    border-radius:12px;
+    padding:12px;
+    border:1px solid #dfe3e8;
+    margin-bottom:15px;
+}
+
+.form-control:focus{
+    box-shadow:none;
+    border-color:#4e73df;
+}
+
+/* Button */
+
+.btn-login{
+    width:100%;
+    border:none;
+    border-radius:12px;
+    padding:12px;
+    font-weight:600;
+    font-size:18px;
+    background:linear-gradient(90deg,#4e73df,#6f42c1);
+    transition:0.3s;
+}
+
+.btn-login:hover{
+    transform:translateY(-2px);
+    opacity:0.9;
+}
+
+/* Register Link */
+
+.register-link a{
+    text-decoration:none;
+    color:#4e73df;
+    font-weight:600;
+}
+
+/* Animation */
+
+@keyframes fadeIn{
+
+from{
+    opacity:0;
+    transform:translateY(30px);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.login-image{
+    display:none;
+}
+
+.login-form-section{
+    padding:35px;
+}
+
+}
+
+</style>
+
+
+<div class="container login-wrapper">
+
+<div class="row login-card">
+
+
+<!-- Left Image -->
+
+<div class="col-md-6 login-image">
+
+</div>
+
+
+<!-- Right Form -->
+
+<div class="col-md-6">
+
+<div class="login-form-section">
+
+<h2 class="login-title">
+
+    Welcome Back
+
+</h2>
+
+<p class="login-subtitle">
+
+    Login to continue your task management journey.
+
+</p>
+
+
+<form method="post">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit"
+        class="btn btn-primary btn-login">
+
+        Login
+
+</button>
+
+</form>
+
+
+<div class="text-center mt-4 register-link">
+
+<p>
+
+Don't have an account?
+
+<a href="{% url 'register' %}">
+
+    Register Here
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+<h2>{{ task.title }}</h2>
+
+<hr>
+
+<p>
+
+<b>Description :</b>
+
+{{ task.description }}
+
+</p>
+
+<p>
+
+<b>Status :</b>
+
+{% if task.completed %}
+
+<span class="badge bg-success">
+    Completed
+</span>
+
+{% else %}
+
+<span class="badge bg-warning text-dark">
+    Pending
+</span>
+
+{% endif %}
+
+</p>
+
+</div>
+
+{% endblock %}

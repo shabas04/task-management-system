@@ -1,0 +1,472 @@
+{% extends 'user_base.html' %}
+
+{% block content %}
+
+<!-- Google Font -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+<style>
+
+*{
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+/* Main Card */
+
+.task-card{
+    border:none;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    background:white;
+}
+
+/* Header */
+
+.task-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.task-title{
+    font-size:34px;
+    font-weight:700;
+    color:#0d6efd;
+}
+
+/* Search */
+
+.search-box input{
+    border-radius:12px 0 0 12px;
+    padding:12px;
+    border:none;
+    background:#f1f3f6;
+}
+
+.search-box input:focus{
+    box-shadow:none;
+    background:#fff;
+}
+
+.search-box button{
+    border-radius:0 12px 12px 0;
+    padding:12px 20px;
+    font-weight:600;
+}
+
+/* Table */
+
+.table{
+    vertical-align:middle;
+}
+
+.table thead{
+    background:#0d6efd;
+    color:white;
+}
+
+.table thead th{
+    padding:15px;
+    border:none;
+}
+
+.table tbody tr{
+    transition:0.3s;
+}
+
+.table tbody tr:hover{
+    background:#f8f9fa;
+    transform:scale(1.01);
+}
+
+.table td{
+    padding:18px 12px;
+}
+
+/* Description */
+
+.description-text{
+    max-width:250px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+/* Status */
+
+.badge{
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:13px;
+}
+
+/* Action Buttons */
+
+.btn-action{
+    border-radius:10px;
+    padding:7px 12px;
+    font-size:13px;
+    font-weight:600;
+    margin:2px;
+    transition:0.3s;
+}
+
+.btn-action:hover{
+    transform:translateY(-2px);
+}
+
+/* Pagination */
+
+.pagination .page-link{
+    border:none;
+    margin:0 5px;
+    border-radius:10px;
+    color:#0d6efd;
+    font-weight:600;
+    padding:10px 18px;
+}
+
+.pagination .active .page-link{
+    background:#0d6efd;
+    color:white;
+}
+
+/* Empty */
+
+.empty-box{
+    text-align:center;
+    padding:60px;
+}
+
+.empty-box i{
+    font-size:70px;
+    color:#ced4da;
+    margin-bottom:20px;
+}
+
+.empty-box h4{
+    color:#6c757d;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.task-title{
+    font-size:26px;
+}
+
+.table{
+    font-size:14px;
+}
+
+.btn-action{
+    display:block;
+    width:100%;
+    margin-bottom:5px;
+}
+
+.task-header{
+    gap:15px;
+}
+
+}
+
+</style>
+
+
+<div class="container mt-5">
+
+<div class="card task-card p-4">
+
+<!-- Header -->
+
+<div class="task-header">
+
+<h2 class="task-title">
+
+<i class="fa-solid fa-list-check"></i>
+
+My Tasks
+
+</h2>
+
+
+<div class="d-flex gap-2 mt-3">
+
+<a href="{% url 'login' %}"
+   class="btn btn-success w-100 rounded-pill d-flex align-items-center justify-content-center">
+
+<i class="fa-solid fa-plus me-2"></i>
+
+login
+
+
+</a>
+
+
+<a href="{% url 'task_create' %}"
+   class="btn btn-success w-100 rounded-pill d-flex align-items-center justify-content-center">
+
+<i class="fa-solid fa-plus me-2"></i>
+
+Add Task
+
+</a>
+
+</div>
+
+</div>
+
+
+<!-- Search -->
+
+<form method="GET"
+      class="mb-4">
+
+<div class="input-group search-box">
+
+<input type="text"
+       name="q"
+       value="{{ query }}"
+       class="form-control"
+       placeholder="Search tasks...">
+
+<button type="submit"
+        class="btn btn-primary">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+</button>
+
+</div>
+
+</form>
+
+
+<!-- Task Table -->
+
+{% if page_obj %}
+
+<div class="table-responsive">
+
+<table class="table align-middle">
+
+<thead>
+
+<tr>
+
+<th>Title</th>
+<th>Description</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for task in page_obj %}
+
+<tr>
+
+<td>
+
+<b>{{ task.title }}</b>
+
+</td>
+
+
+<td>
+
+<div class="description-text">
+
+{{ task.description }}
+
+</div>
+
+</td>
+
+
+<td>
+
+{% if task.completed %}
+
+<span class="badge bg-success">
+
+<i class="fa-solid fa-circle-check"></i>
+
+Completed
+
+</span>
+
+{% else %}
+
+<span class="badge bg-warning text-dark">
+
+<i class="fa-solid fa-clock"></i>
+
+Pending
+
+</span>
+
+{% endif %}
+
+</td>
+
+
+<td>
+
+<a href="{% url 'task_detail' task.id %}"
+   class="btn btn-info btn-sm btn-action">
+
+<i class="fa-solid fa-eye"></i>
+
+View
+
+</a>
+
+
+<a href="{% url 'task_update' task.id %}"
+   class="btn btn-warning btn-sm btn-action">
+
+<i class="fa-solid fa-pen"></i>
+
+Edit
+
+</a>
+
+
+<a href="{% url 'task_delete' task.id %}"
+   class="btn btn-danger btn-sm btn-action">
+
+<i class="fa-solid fa-trash"></i>
+
+Delete
+
+</a>
+
+
+<a href="{% url 'task_toggle' task.id %}"
+   class="btn btn-success btn-sm btn-action">
+
+<i class="fa-solid fa-check"></i>
+
+Toggle
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- Pagination -->
+
+<nav class="mt-4">
+
+<ul class="pagination justify-content-center">
+
+{% if page_obj.has_previous %}
+
+<li class="page-item">
+
+<a class="page-link"
+   href="?page={{ page_obj.previous_page_number }}">
+
+Previous
+
+</a>
+
+</li>
+
+{% endif %}
+
+
+<li class="page-item active">
+
+<a class="page-link">
+
+{{ page_obj.number }}
+
+</a>
+
+</li>
+
+
+{% if page_obj.has_next %}
+
+<li class="page-item">
+
+<a class="page-link"
+   href="?page={{ page_obj.next_page_number }}">
+
+Next
+
+</a>
+
+</li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+{% else %}
+
+
+<!-- Empty -->
+
+<div class="empty-box">
+
+<i class="fa-solid fa-box-open"></i>
+
+<h4>No Tasks Found</h4>
+
+<p class="text-muted">
+
+Create your first task now.
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}
